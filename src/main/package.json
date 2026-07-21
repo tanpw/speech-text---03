@@ -1,0 +1,21 @@
+{
+  "name": "lingting-app",
+  "version": "0.0.0",
+  "main": "src/main/main.ts", // 指定 Electron 主进程入口
+  "scripts": {
+    "dev:vite": "vite", // 启动 Vite 开发服务器
+    "dev:electron": "electron .", // 启动 Electron
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"", // 同时启动两者
+    "build:vite": "tsc && vite build", // 打包 React 代码
+    "build:electron": "electron-builder", // 打包 Electron 应用
+    "build": "npm run build:vite && npm run build:electron"
+  },
+  // 新增 electron-builder 打包配置（按需调整）
+  "build": {
+    "appId": "com.lingting.app",
+    "productName": "聆听应用",
+    "directories": {
+      "output": "dist-electron"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+0退出当前虚拟环境：deactivate
+删除旧的虚拟环境目录：
+
+rmdir /s /q E:\mybooks\speech-text\ST0.03\myenv311
+1、#创建虚拟环境：
+python -m venv myenv311
+
+# 或者（如果 python 还是 3.14）
+py -3.11 -m venv myenv311
+
+2、#激活虚拟环境：
+myenv311\Scripts\activate
+
+# 验证版本
+python --version
+# 应该显示：Python 3.11.9
+
+
+3、
+python.exe -m pip install --upgrade pip
+python.exe -m pip install --upgrade pyinstaller
+4、
+pip install --upgrade pip setuptools
+
+5、安装依赖：
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+
+6、运行程序：
+python main.py
+
+7、打包
+python build.py
